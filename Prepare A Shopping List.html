@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Prepare A Shopping List App</title>
+    </head>
+    <body>
+        <h3> Prepare A Shopping List</h3>
+        <form id="myForm"><input id="myInput" type="text">
+        <button>Add</button>
+        </form>
+        <h3>To Do List</h3>
+        <ul id="myItem"></ul>
+        <script>
+            var myForm = document.getElementById("myForm");
+            var myInput = document.getElementById("myInput");
+            var myItem = document.getElementById("myItem");
+            myForm.addEventListener("submit", function(event) {
+                event.preventDefault();
+                createItem(myInput.value)})
+                
+                
+                function createItem(inputItems){
+                var items = '<li>${inputItems}<button onclick="deleteItem(this)">Delete</button></li>';
+                myItem.insertAdjacentHTML("beforeend", items);
+                myInput.value = ""                
+                myInput.focus()
+                function deleteItem(ElementToDelete){
+                    ElementToDelete.parentElement.remove();
+                }
+            };
+        </script>
+    </body>
+</html>
